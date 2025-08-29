@@ -1,0 +1,6 @@
+@BinaYonetimSistemiAPI_HostAddress = http://localhost:5075
+
+GET {{BinaYonetimSistemiAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

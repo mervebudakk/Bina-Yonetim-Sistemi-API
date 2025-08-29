@@ -1,0 +1,91 @@
+@model IEnumerable<BinaYonetimSistemiAPI.Models.Borclar>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.BorcTutari)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SonOdemeTarihi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsertUser)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpdateUser)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsertDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpdateDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AktiflikDurumu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Daire)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tur)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.BorcTutari)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SonOdemeTarihi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsertUser)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpdateUser)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsertDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpdateDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AktiflikDurumu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Daire.DaireId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tur.TurId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.BorcId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.BorcId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.BorcId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</body>
+</html>

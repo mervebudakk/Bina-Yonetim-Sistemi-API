@@ -1,0 +1,85 @@
+@model IEnumerable<BinaYonetimSistemiAPI.Models.Daire>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DaireNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsertUser)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpdateUser)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsertDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpdateDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AktiflikDurumu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DolulukDurumu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Apartman)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DaireNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsertUser)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpdateUser)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsertDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpdateDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AktiflikDurumu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DolulukDurumu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Apartman.ApartmanId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.DaireId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.DaireId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.DaireId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</body>
+</html>
